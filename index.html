@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francesco Di Carlo CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a developer's portfolio CV, dark and quiet, same look as the PDF
+   IDEA an espresso bar at night: the machine pours, you dive into the cup and the site opens
+   PICTURE realistic espresso machine intro; then a still-life cup beside a big condensed name
+   COLOUR charcoal #141414, white ink, signal orange #e2533b, copper #a07e68, link blue #3d7bff
+   TYPE Anton for the name and big numbers, DM Sans for everything else
+   LAYOUT sticky nav; hero split name / picture; sections as bands; one column on phones */
+:root{color-scheme:dark;--bg:#141414;--bg2:#1a1a1a;--card:#1c1c1c;--line:#272727;--ink:#ececec;--mute:#9a9a9a;--acc:#e2533b;--cop:#a07e68;--blue:#3d7bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+button{font:inherit}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:30;background:radial-gradient(70% 60% at 50% 45%,#1d1d1d,#0b0b0b);display:grid;place-items:center;padding:20px}
+#intro.gone{display:none}
+.ibox{display:grid;justify-items:center;gap:6px;text-align:center}
+.ibox .hi{margin:0;color:var(--mute);font-size:16px}
+.ibox h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;letter-spacing:.01em}
+#cupBtn{background:none;border:0;padding:0;margin-top:8px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:20px}
+#cupBtn:focus-visible{outline:3px solid var(--acc);outline-offset:6px}
+#cup{width:min(330px,74vw);max-height:54vh;height:auto;display:block;overflow:visible;transform-origin:50% 72%;will-change:transform}
+.hint{font-weight:600;font-size:16px;margin:6px 0 0;min-height:1.6em}
+.meter{width:170px;height:4px;border-radius:2px;background:#2a2a2a;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc)}
+.skip{margin-top:10px;background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
+.code{font-family:"JetBrains Mono",monospace;font-size:18px;fill:#ececec;opacity:0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+nav.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-size:22px;font-weight:400;letter-spacing:.01em;white-space:nowrap}
+.logo b{color:var(--acc)}
+.links{display:flex;gap:22px;font-size:14px;font-weight:600;overflow-x:auto;scrollbar-width:none}
+.links a{white-space:nowrap;color:#d6d6d6;padding:10px 0}
+.links a.on,.links a:hover{color:var(--acc)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(84svh,760px);padding-top:20px;padding-bottom:20px}
+.htxt{text-align:center}
+.greet{color:var(--mute);margin:0 0 4px;font-size:17px}
+.name{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(52px,8vw,96px);line-height:1.02;margin:0;letter-spacing:.01em}
+.role{font-weight:700;font-size:clamp(17px,2vw,20px);margin:14px 0 0;min-height:1.6em}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--ink);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:24px;background:#fff;color:#141414;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid #3a3a3a}
+.btn:focus-visible,.links a:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.heroimg{width:100%;height:auto;display:block;max-height:560px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:22px;padding-bottom:22px;text-align:center}
+.num{display:block;font-family:Anton,sans-serif;font-size:clamp(34px,5vw,48px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:14px}
+
+section.band{padding-top:clamp(56px,8vw,96px)}
+h2{font-size:clamp(32px,4vw,42px);line-height:1.1;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+.lead{color:#c9c9c9;margin:0}
+.link{color:var(--blue);font-weight:600;font-size:15px;display:inline-block;margin-top:10px}
+
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about .img{border-radius:14px;overflow:hidden;aspect-ratio:4/5}
+.about .img svg{width:100%;height:100%;display:block}
+.hire h3{margin:0 0 6px;font-size:17px}
+.hire p{margin:0;color:#c9c9c9}
+
+.split{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sc{border-radius:12px;padding:20px 22px;min-height:120px}
+.sc.g{background:linear-gradient(135deg,#59595b,#2b2b2d)}
+.sc.c{background:linear-gradient(135deg,#a07e68,#3b302c)}
+.sch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sc h3{margin:0;font-size:18px}
+.badge{font-size:12px;font-weight:700;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:6px;white-space:nowrap}
+.sc p{margin:14px 0 0;font-size:15px;color:#f1f1f1}
+
+.map{margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mapscroll{overflow-x:auto;scrollbar-width:thin}
+#s{display:block;width:100%;min-width:820px;height:auto}
+#s text{font-family:"DM Sans",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.trk{stroke-dasharray:1;stroke-dashoffset:0}
+.stn{cursor:pointer}
+.pop{transform-box:fill-box;transform-origin:center}
+body.go .trk{animation:draw 1.6s cubic-bezier(.6,0,.2,1) both}
+body.go .pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.35s + var(--i)*.16s)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 0 12px;font-size:14px;color:var(--mute)}
+.legend i{width:26px;height:5px;border-radius:3px;display:inline-block;margin-right:8px;vertical-align:middle}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:28px}
+.job{border-left:3px solid #333;padding:4px 0 4px 16px;scroll-margin-top:90px;transition:border-color .3s,background .3s}
+.job.now{border-color:var(--acc)}
+.job.flash{background:#1d1d1d;border-color:var(--acc)}
+.job h3{margin:0;font-size:18px}
+.job .r{display:block;color:var(--mute);font-size:14px}
+.job p{margin:4px 0 0;color:#c9c9c9;font-size:15px}
+.reveal .job{opacity:0;transform:translateY(16px)}
+.reveal .job.seen{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;transition-delay:calc(var(--i)*90ms),calc(var(--i)*90ms),0s,0s}
+
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.proj.rev .shot{order:2}
+.shot{border-radius:14px;overflow:hidden;aspect-ratio:3/2;display:block}
+.shot svg{width:100%;height:100%;display:block}
+.tag{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.04em}
+.proj h3{margin:4px 0 8px;font-size:clamp(24px,3vw,30px)}
+.proj p{margin:0 0 14px;color:#c9c9c9}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.stack span{font-size:13px;background:#202020;border:1px solid #2e2e2e;padding:3px 10px;border-radius:6px}
+.here{font-size:14px;color:var(--mute)}
+
+.askhead p{color:var(--mute);margin:0}
+.chat{display:grid;gap:10px;margin:20px 0 14px;max-width:760px}
+.msg{max-width:min(560px,88%);padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.5;animation:pop .3s ease both}
+.msg.q{justify-self:end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.msg.a{justify-self:start;background:#1f1f1f;border:1px solid var(--line);border-bottom-left-radius:4px}
+.typing{display:inline-flex;gap:4px;padding:4px 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+.qs button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #333;background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+.qs button:hover{border-color:var(--acc);color:var(--acc)}
+.askform{display:flex;gap:8px;margin-top:12px;max-width:560px}
+.askform input{flex:1;min-height:46px;border-radius:23px;border:1px solid #333;background:#1a1a1a;color:var(--ink);font:inherit;font-size:16px;padding:0 18px}
+.askform input:focus-visible,.qs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.cg span{display:block;font-size:13px;color:#8a8a8a}
+.cg a{color:var(--blue)}
+.cg div{overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #333;background:none;color:var(--ink);font-size:14px;cursor:pointer;margin-top:8px}
+footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-top:18px;padding-bottom:28px;font-size:13px;color:#6a6a6a;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:#141414;padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.toast.on{opacity:1;transform:translateX(-50%)}
+body.go .htxt>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+body.go .htxt>:nth-child(2){animation-delay:.08s}body.go .htxt>:nth-child(3){animation-delay:.16s}body.go .htxt>:nth-child(4){animation-delay:.24s}
+body.go .heroimg{animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.about .hire{grid-column:2}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ .links a:not(.keep){display:none}
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:8px}
+ .heroimg{order:-1;max-height:300px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .about{grid-template-columns:minmax(0,1fr)}.about .hire{grid-column:auto}.about .img{aspect-ratio:16/10}
+ .sg,.jobs,.cg{grid-template-columns:minmax(0,1fr)}
+ .proj{grid-template-columns:minmax(0,1fr)}.proj.rev .shot{order:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret,.msg,body.go .trk,body.go .pop,body.go .htxt>*,body.go .heroimg{animation:none}.reveal .job{opacity:1;transform:none}.toast{transition:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="intro" role="dialog" aria-label="Benvenuto">
+ <div class="ibox">
+  <p class="hi"><span class="greet-t">Ciao</span>, sono</p>
+  <h1>Francesco Di Carlo</h1>
+  <button id="cupBtn" type="button" aria-label="Tieni premuto per fare il caffè ed entrare nel curriculum">
+   <svg id="cup" viewBox="0 0 320 420" aria-hidden="true">
+    <defs>
+     <filter id="bl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+     <radialGradient id="mf" cx="50%" cy="48%" r="52%"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+     <mask id="mm"><rect width="320" height="420" fill="url(#mf)"/></mask>
+     <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#3d4046"/><stop offset=".2" stop-color="#b9bec6"/><stop offset=".35" stop-color="#6e737b"/><stop offset=".6" stop-color="#d9dce1"/><stop offset=".85" stop-color="#7b8088"/><stop offset="1" stop-color="#34373c"/></linearGradient>
+     <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#2c2f34"/><stop offset=".16" stop-color="#e9ecf0"/><stop offset=".3" stop-color="#7c828b"/><stop offset=".48" stop-color="#ffffff"/><stop offset=".62" stop-color="#a3a9b1"/><stop offset=".85" stop-color="#4d5259"/><stop offset="1" stop-color="#1f2125"/></linearGradient>
+     <linearGradient id="chromeV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5f6f8"/><stop offset=".5" stop-color="#8b9199"/><stop offset="1" stop-color="#3a3d42"/></linearGradient>
+     <linearGradient id="rub" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a4a4c"/><stop offset=".3" stop-color="#1a1a1a"/><stop offset="1" stop-color="#050505"/></linearGradient>
+     <linearGradient id="por" x1="0" x2="1"><stop offset="0" stop-color="#a9a49c"/><stop offset=".14" stop-color="#e9e5df"/><stop offset=".42" stop-color="#ffffff"/><stop offset=".7" stop-color="#ebe7e1"/><stop offset=".9" stop-color="#bdb8b0"/><stop offset="1" stop-color="#8a857e"/></linearGradient>
+     <linearGradient id="porIn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6f6a63"/><stop offset=".6" stop-color="#cfcac3"/><stop offset="1" stop-color="#f4f1ec"/></linearGradient>
+     <linearGradient id="sau" x1="0" x2="1"><stop offset="0" stop-color="#9c978f"/><stop offset=".3" stop-color="#f3f0eb"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".85" stop-color="#d4cfc8"/><stop offset="1" stop-color="#8a857e"/></linearGradient>
+     <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="318"><stop offset="0" stop-color="#2a1408"/><stop offset=".4" stop-color="#5e3215"/><stop offset=".8" stop-color="#9b5f2e"/><stop offset="1" stop-color="#c88e55"/></linearGradient>
+     <radialGradient id="crema" cx="46%" cy="42%" r="64%"><stop offset="0" stop-color="#e8b981"/><stop offset=".45" stop-color="#c8894e"/><stop offset=".85" stop-color="#8a5229"/><stop offset="1" stop-color="#5a3016"/></radialGradient>
+     <radialGradient id="spot" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#fff6e6" stop-opacity=".22"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></radialGradient>
+     <clipPath id="mouth"><ellipse cx="160" cy="306" rx="47" ry="10.5"/></clipPath>
+    </defs>
+
+    <g mask="url(#mm)"><g filter="url(#bl)" opacity=".8">
+     <rect x="4" y="10" width="312" height="400" rx="20" fill="url(#steel)"/>
+     <rect x="4" y="10" width="312" height="26" rx="12" fill="#1d1f23"/>
+     <rect x="26" y="150" width="268" height="250" rx="10" fill="#0d0e10"/>
+     <circle cx="64" cy="82" r="24" fill="#f2f1ec" stroke="#8b9199" stroke-width="6"/><path d="M64 82 L50 70" stroke="#a51d16" stroke-width="3"/>
+     <circle cx="256" cy="82" r="24" fill="#f2f1ec" stroke="#8b9199" stroke-width="6"/><path d="M256 82 L270 92" stroke="#a51d16" stroke-width="3"/>
+     <rect x="296" y="110" width="9" height="200" rx="4" fill="#c9ced6"/>
+    </g></g>
+    <rect x="20" y="0" width="280" height="420" fill="url(#spot)"/>
+
+    <!-- group head -->
+    <path d="M118 70 Q160 54 202 70 L206 92 H114 Z" fill="url(#chromeV)"/>
+    <rect x="104" y="90" width="112" height="44" rx="8" fill="url(#chrome)"/>
+    <rect x="110" y="92" width="100" height="4" rx="2" fill="#fff" opacity=".35"/>
+    <rect x="98" y="132" width="124" height="10" rx="3" fill="#1b1c1f"/>
+    <!-- portafilter -->
+    <path d="M110 142 H210 V156 Q210 170 196 172 H124 Q110 170 110 156 Z" fill="url(#chrome)"/>
+    <path d="M114 146 H206" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+    <path d="M112 150 L30 168 Q14 172 16 183 Q19 194 33 190 L113 166 Z" fill="url(#rub)"/>
+    <path d="M100 155 L34 170" stroke="#fff" stroke-opacity=".16" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M146 172 H174 L170 182 H150 Z" fill="url(#chrome)"/>
+    <path d="M148 181 h7 l-1 15 h-5z M165 181 h7 l-1 15 h-5z" fill="url(#chrome)"/>
+
+    <!-- coffee streams -->
+    <g id="streams">
+     <path id="s1" d="M151.5 196 L154 318" stroke="url(#flow)" stroke-width="0" stroke-linecap="round" fill="none"/>
+     <path id="s2" d="M168.5 196 L166 318" stroke="url(#flow)" stroke-width="0" stroke-linecap="round" fill="none"/>
+     <path id="h1" d="M151 196 L153 318" stroke="#fff" stroke-opacity="0" stroke-width=".8" fill="none"/>
+     <path id="h2" d="M168 196 L166 318" stroke="#fff" stroke-opacity="0" stroke-width=".8" fill="none"/>
+    </g>
+    <ellipse id="drop" cx="152" cy="198" rx="2" ry="2.8" fill="#4a250f" opacity="0"/>
+
+    <!-- drip tray -->
+    <rect x="30" y="384" width="260" height="26" rx="5" fill="url(#chrome)"/>
+    <g stroke="#1b1c1f" stroke-width="2.4"><path d="M46 390V404M60 390V404M74 390V404M88 390V404M102 390V404M116 390V404M130 390V404M144 390V404M158 390V404M172 390V404M186 390V404M200 390V404M214 390V404M228 390V404M242 390V404M256 390V404M270 390V404"/></g>
+
+    <!-- saucer and spoon -->
+    <ellipse cx="160" cy="384" rx="86" ry="13" fill="#000" opacity=".45" filter="url(#soft)"/>
+    <ellipse cx="160" cy="376" rx="82" ry="15" fill="url(#sau)"/>
+    <ellipse cx="160" cy="373" rx="74" ry="11.5" fill="#efebe5"/>
+    <ellipse cx="160" cy="374" rx="44" ry="6.5" fill="#d8d3cb"/>
+    <path d="M206 372 L246 364" stroke="url(#chrome)" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="252" cy="363" rx="9" ry="4.2" fill="url(#chrome)" transform="rotate(-12 252 363)"/>
+    <!-- cup -->
+    <ellipse cx="160" cy="370" rx="40" ry="6" fill="#000" opacity=".35" filter="url(#soft)"/>
+    <path d="M205 318 C236 314 240 350 206 352" fill="none" stroke="url(#por)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M207 323 C228 322 230 344 207 346" fill="none" stroke="#8a857e" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M113 306 C113 344 126 368 160 368 C194 368 207 344 207 306 Z" fill="url(#por)"/>
+    <path d="M122 318 C124 344 134 358 150 363" stroke="#fff" stroke-opacity=".75" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="160" cy="306" rx="47" ry="10.5" fill="#f7f4ef"/>
+    <ellipse cx="160" cy="306.6" rx="43" ry="8.8" fill="url(#porIn)"/>
+    <g clip-path="url(#mouth)">
+     <g id="surf" opacity="0">
+      <ellipse cx="160" cy="306" rx="44" ry="9" fill="url(#crema)"/>
+      <g id="tiger" fill="none" stroke-linecap="round">
+       <path d="M128 304 Q150 298 170 306 T196 304" stroke="#f0c891" stroke-opacity=".55" stroke-width="1.6"/>
+       <path d="M132 309 Q156 314 182 308" stroke="#6b3a19" stroke-opacity=".45" stroke-width="1.4"/>
+       <path d="M144 301 Q160 297 178 301" stroke="#f6d6a8" stroke-opacity=".5" stroke-width="1"/>
+      </g>
+     </g>
+     <ellipse id="splash" cx="160" cy="306" rx="12" ry="2.4" fill="none" stroke="#f0c48e" stroke-width="1.4" opacity="0"/>
+    </g>
+    <ellipse cx="160" cy="306" rx="47" ry="10.5" fill="none" stroke="#fffdfa" stroke-width="2.2"/>
+    <path d="M118 302 Q160 292 202 302" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>
+
+    <g id="steamG" fill="none" stroke="#e8e4de" stroke-linecap="round" stroke-width="4">
+     <path id="st1" d="M142 290 C130 268 154 258 142 236" opacity="0"/>
+     <path id="st2" d="M184 292 C172 268 196 256 182 230" opacity="0"/>
+     <path id="st3" d="M122 298 C112 282 130 274 120 258" opacity="0"/>
+    </g>
+    <text class="code" id="c1" x="94" y="252">&lt;/&gt;</text>
+    <text class="code" id="c2" x="190" y="242">{ }</text>
+    <text class="code" id="c3" x="206" y="276">AI</text>
+   </svg>
+  </button>
+  <p class="hint" id="hint">Tieni premuto per fare il caffè</p>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  <button class="skip" id="skip" type="button">Vai subito al curriculum</button>
+ </div>
+</div>
+
+<nav id="nav">
+ <div class="wrap nav">
+  <a class="logo" href="#home">francesco<b>.</b></a>
+  <div class="links">
+   <a href="#home" class="on">home</a><a href="#about">about</a><a href="#competenze">competenze</a><a href="#esperienze">esperienze</a><a href="#portfolio">portfolio</a><a href="#contatti" class="keep">contatti</a>
+  </div>
+ </div>
+</nav>
+
+<header class="wrap hero" id="home">
+ <div class="htxt">
+  <p class="greet"><span class="greet-t">Ciao</span>, sono</p>
+  <h1 class="name">Francesco Di Carlo</h1>
+  <p class="role"><span id="tw">Web &amp; AI Developer</span><span class="caret" aria-hidden="true"></span></p>
+  <div class="btns"><a class="btn" href="#portfolio">Portfolio</a><a class="btn ghost" href="#contatti">Contattami</a></div>
+ </div>
+ <svg class="heroimg" viewBox="0 0 400 370" aria-hidden="true">
+  <defs>
+   <radialGradient id="hg" cx="55%" cy="50%" r="55%"><stop offset="0" stop-color="#383838"/><stop offset="1" stop-color="#141414"/></radialGradient>
+   <radialGradient id="hm" cx="55%" cy="52%" r="50%"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+   <mask id="hmask"><rect width="400" height="370" fill="url(#hm)"/></mask>
+   <linearGradient id="hc" x1="0" x2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset=".55" stop-color="#0e0e0e"/><stop offset=".85" stop-color="#555"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient>
+   <linearGradient id="hs" x1="0" x2="1"><stop offset="0" stop-color="#161616"/><stop offset=".75" stop-color="#0d0d0d"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient>
+  </defs>
+  <g mask="url(#hmask)">
+   <rect width="400" height="370" fill="url(#hg)"/>
+   <g fill="none" stroke="#e6e6e6" stroke-linecap="round" stroke-width="3" opacity=".4"><path d="M190 140 C172 112 210 98 192 66"/><path d="M224 134 C206 100 246 84 226 46"/><path d="M258 140 C240 112 278 98 260 66"/></g>
+   <g font-family="JetBrains Mono,monospace" fill="#e6e6e6" opacity=".6" font-size="20"><text x="140" y="96">&lt;/&gt;</text><text x="290" y="86">{ }</text></g>
+   <ellipse cx="224" cy="284" rx="138" ry="22" fill="#000" opacity=".6"/>
+   <ellipse cx="224" cy="272" rx="130" ry="21" fill="url(#hs)"/>
+   <ellipse cx="224" cy="267" rx="80" ry="11" fill="#090909"/>
+   <path d="M302 180 C352 178 352 240 294 242" fill="none" stroke="url(#hc)" stroke-width="13" stroke-linecap="round"/>
+   <path d="M136 160 H312 L298 242 Q293 260 272 260 H176 Q155 260 150 242 Z" fill="url(#hc)"/>
+   <ellipse cx="224" cy="160" rx="88" ry="13" fill="#1d1d1d"/><ellipse cx="224" cy="162" rx="79" ry="9.5" fill="#3b2a20"/>
+  </g>
+ </svg>
+</header>
+
+<div class="wrap">
+ <div class="stats">
+  <div><b class="num" data-n="6">6</b><span>anni di lavoro</span></div>
+  <div><b class="num" data-n="5">5</b><span>posti di lavoro</span></div>
+  <div><b class="num" data-n="2">2</b><span>paesi</span></div>
+  <div><b class="num" data-n="2">2</b><span>lingue</span></div>
+ </div>
+</div>
+
+<section class="wrap band about" id="about">
+ <div class="img">
+  <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b5f7a"/><stop offset=".45" stop-color="#c98f7a"/><stop offset=".7" stop-color="#3a2f3a"/><stop offset="1" stop-color="#121216"/></linearGradient></defs>
+   <rect width="200" height="250" fill="url(#sky)"/><circle cx="140" cy="92" r="16" fill="#f3d2b4" opacity=".8"/>
+   <g fill="#1a1a22"><path d="M20 170 Q34 128 52 170z"/><path d="M38 170 Q58 116 82 170z"/><path d="M66 170 Q84 134 104 170z"/><rect x="112" y="140" width="6" height="30"/><path d="M104 170 L150 140 L196 170z" opacity=".7"/><rect x="0" y="170" width="200" height="80"/></g>
+   <path d="M0 170 H200" stroke="#c98f7a" stroke-opacity=".6"/>
+   <g fill="#0c0c10"><circle cx="100" cy="182" r="11"/><path d="M80 250 Q80 196 100 194 Q120 196 120 250z"/></g>
+  </svg>
+ </div>
+ <div>
+  <h2>About</h2>
+  <p class="lead">Dal bancone al codice. Barista dal 2020, oggi gestisco il bar di famiglia e studio AI Web Development con Boolean.</p>
+ </div>
+ <div class="hire">
+  <h3>Hire me</h3>
+  <p>Disponibile come Web o AI Developer.</p>
+  <a class="link" href="#contatti">— Contattami</a>
+ </div>
+</section>
+
+<section class="wrap band split" id="competenze">
+ <div><h2>Competenze</h2><p class="lead">Codice, design e intelligenza artificiale.</p></div>
+ <div class="sg">
+  <div class="sc g"><div class="sch"><h3>Front-end</h3><span class="badge">Molto buono</span></div><p>HTML, CSS, JavaScript, React, Bootstrap</p></div>
+  <div class="sc g"><div class="sch"><h3>Back-end</h3><span class="badge">Buono</span></div><p>Node.js, Express, PHP, Laravel, MySQL</p></div>
+  <div class="sc c"><div class="sch"><h3>Intelligenza artificiale</h3><span class="badge">Specializzazione</span></div><p>LLM, API OpenAI e Claude, prompt</p></div>
+  <div class="sc c"><div class="sch"><h3>Web design</h3><span class="badge">Buono</span></div><p>Figma, UI design, Git e GitHub</p></div>
+ </div>
+</section>
+
+<section class="wrap band" id="esperienze">
+ <h2>Esperienze</h2>
+ <div class="map">
+  <div class="mapscroll" id="mapscroll"><svg id="s" viewBox="0 0 1000 250" role="img" aria-label="Mappa del percorso: la linea del lavoro e la linea del codice si incontrano nella prossima fermata, Web e AI Developer"></svg></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>Linea codice</span><span><i style="background:var(--cop)"></i>Linea lavoro</span><span>Tocca una fermata</span></div>
+ </div>
+ <div class="jobs" id="jobs"></div>
+</section>
+
+<section class="wrap band" id="portfolio">
+ <h2>Portfolio</h2>
+ <div class="proj">
+  <div class="shot">
+   <svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="bg2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2a2f45"/><stop offset=".6" stop-color="#1a1a22"/><stop offset="1" stop-color="#6b4a33"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#bg2)"/>
+    <rect x="46" y="24" width="268" height="168" rx="8" fill="#0d0f14" stroke="#3a3d48"/><rect x="52" y="30" width="256" height="156" rx="4" fill="#141414"/>
+    <text x="64" y="54" font-family="Anton,sans-serif" font-size="15" fill="#ececec">Francesco Di Carlo</text>
+    <text x="64" y="68" font-family="DM Sans" font-weight="700" font-size="8" fill="#ececec">Web &amp; AI Developer</text>
+    <path d="M70 128 H230 L250 108 H290" stroke="#a07e68" stroke-width="4" fill="none"/><path d="M100 108 H290" stroke="#e2533b" stroke-width="4" fill="none"/>
+    <g fill="#141414" stroke="#ececec" stroke-width="1.6"><circle cx="70" cy="128" r="4"/><circle cx="130" cy="128" r="4"/><circle cx="190" cy="128" r="4"/><circle cx="100" cy="108" r="4"/><circle cx="230" cy="108" r="4"/><circle cx="288" cy="108" r="6"/></g>
+    <rect x="160" y="122" width="18" height="11" rx="3" fill="#ececec"/>
+    <g fill="#222"><rect x="64" y="146" width="74" height="30" rx="4"/><rect x="144" y="146" width="74" height="30" rx="4"/><rect x="224" y="146" width="74" height="30" rx="4"/></g>
+    <g transform="translate(258 42)"><path d="M0 8 H26 L23 26 Q22 30 18 30 H8 Q4 30 3 26z" fill="#ececec" opacity=".9"/></g>
+    <path d="M26 192 H334 L346 204 H14z" fill="#2c2f38"/>
+   </svg>
+  </div>
+  <div>
+   <div class="tag">SITO WEB · ONLINE</div>
+   <h3>CV interattivo</h3>
+   <p>Il mio curriculum come sito animato.</p>
+   <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SVG</span><span>GitHub Pages</span></div>
+   <span class="here">Lo stai guardando adesso.</span>
+  </div>
+ </div>
+ <div class="proj rev">
+  <div>
+   <div class="tag">WEB APP · BAR ANFITEATRO</div>
+   <h3>Menù digitale</h3>
+   <p>Menù da telefono, login e ordini su WhatsApp.</p>
+   <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Login</span><span>WhatsApp</span></div>
+  </div>
+  <div class="shot">
+   <svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><radialGradient id="bg3" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#5a3f2c"/><stop offset="1" stop-color="#121212"/></radialGradient><linearGradient id="ph" x1="0" x2="1"><stop offset="0" stop-color="#202022"/><stop offset="1" stop-color="#8a6a52"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#bg3)"/>
+    <g transform="translate(96 24) rotate(-8)"><rect width="92" height="186" rx="14" fill="url(#ph)"/><rect x="5" y="6" width="82" height="174" rx="10" fill="#101012"/>
+     <text x="14" y="30" font-family="DM Sans" font-weight="700" font-size="10" fill="#f0e6da">Anfiteatro</text>
+     <g font-family="DM Sans" font-size="7" fill="#e6e6e6"><text x="14" y="58">Espresso</text><text x="14" y="74">Cappuccino</text><text x="14" y="90">Spritz</text><text x="14" y="106">Gin tonic</text></g>
+     <g fill="#d8bf9c"><rect x="66" y="53" width="12" height="3" rx="1"/><rect x="66" y="69" width="12" height="3" rx="1"/><rect x="66" y="85" width="12" height="3" rx="1"/><rect x="66" y="101" width="12" height="3" rx="1"/></g>
+     <rect x="14" y="154" width="64" height="16" rx="8" fill="#3aa35b"/><text x="46" y="165" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="7" fill="#fff">Ordina</text></g>
+    <g transform="translate(196 44) rotate(6)"><rect width="88" height="178" rx="14" fill="url(#ph)"/><rect x="5" y="6" width="78" height="166" rx="10" fill="#101012"/>
+     <text x="14" y="30" font-family="DM Sans" font-weight="700" font-size="9" fill="#f0e6da">Area riservata</text>
+     <g fill="#2a2a2e"><rect x="14" y="44" width="60" height="14" rx="3"/><rect x="14" y="64" width="60" height="14" rx="3"/></g>
+     <rect x="14" y="86" width="60" height="14" rx="7" fill="#d8bf9c"/><text x="44" y="95.5" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="6.5" fill="#141414">Accedi</text></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="wrap band" id="chiedi">
+ <div class="askhead"><h2>Fai una domanda</h2><p>Scegli una domanda o scrivila tu. Le risposte le ho scritte io.</p></div>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <div class="qs" id="qs"></div>
+ <form class="askform" id="askform" autocomplete="off">
+  <input id="askin" type="text" placeholder="Per esempio: sai usare React?" aria-label="Scrivi una domanda">
+  <button class="btn" type="submit">Chiedi</button>
+ </form>
+</section>
+
+<section class="wrap band split" id="contatti">
+ <div><h2>Contatti</h2><button class="chip" id="copyMail" type="button">Copia email</button></div>
+ <div class="cg">
+  <div><span>Email</span><a href="mailto:francescodicarlo547@gmail.com">francescodicarlo547@gmail.com</a></div>
+  <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/francesco-di-carlo-b6577a2a4" target="_blank" rel="noopener">linkedin.com/in/francesco-di-carlo-b6577a2a4</a></div>
+  <div><span>Vivo a</span>Martinsicuro (TE)</div>
+  <div><span>Lingue</span>Italiano madrelingua · Inglese avanzato</div>
+  <div><span>Formazione</span>Perito Informatico 2022 · Boolean 2026</div>
+ </div>
+</section>
+
+<footer class="wrap">
+ <span>Autorizzo il trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003.</span>
+ <button class="chip" id="again" type="button">Rivedi l'intro</button>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* experiences */
+const jobs=[
+ {id:'anf',now:1,name:'Bar Anfiteatro',r:'Gestore · Ott 2026 – oggi',d:'Gestione del bar di famiglia ed eventi con DJ.'},
+ {id:'bool',now:1,name:'Boolean',r:'Corso AI Web Developer · 2026',d:'Front-end, back-end e integrazione di IA.'},
+ {id:'ite',name:'ITE, Porto d\'Ascoli',r:'Stagista idraulico · 2025 – 26',d:'Installazioni e manutenzioni con i tecnici.'},
+ {id:'hrc',name:'Hard Rock Cafe Sydney',r:'Barista e bartender · 2024 – 25',d:'Locale internazionale, lavoro in inglese.'},
+ {id:'pap',name:'Papillon (oggi Cubo Caffè)',r:'Barista · 2023 – 24',d:'Caffetteria e banco nelle ore di punta.'},
+ {id:'nemo',name:'Chalet Nemo',r:'Barista e bartender · 2020 – 23',d:'4 stagioni estive, la prima da bagnino di terra.'}
+];
+const jobsEl=document.getElementById('jobs');
+jobsEl.innerHTML=jobs.map((j,i)=>`<article class="job${j.now?' now':''}" id="${j.id}" style="--i:${i%2}"><h3>${esc(j.name)}</h3><span class="r">${esc(j.r)}</span><p>${esc(j.d)}</p></article>`).join('');
+
+/* metro map */
+const yb=82,ya=168,ink='var(--ink)',CODE='var(--acc)',WORK='var(--cop)';
+const st=[
+ {x:34,y:ya,t:'Chalet Nemo',s:'2020–23',go:'nemo',a:'start',lx:22},
+ {x:160,y:yb,t:'Diploma',s:'Perito informatico · 2022',go:null},
+ {x:290,y:ya,t:'Papillon',s:'2023–24',go:'pap'},
+ {x:420,y:ya,t:'Hard Rock Sydney',s:'2024–25',go:'hrc'},
+ {x:550,y:ya,t:'Stage idraulico',s:'2025–26',go:'ite'},
+ {x:680,y:ya,t:'Bar Anfiteatro',s:'Oggi',go:'anf'},
+ {x:680,y:yb,t:'Boolean',s:'AI Web Developer',go:'bool'},
+ {x:870,y:yb,t:'Prossima fermata',s:'Web & AI Developer',go:null,end:1}
+];
+let svg=`<path id="pB" d="M160 ${yb}H870" fill="none" stroke="none"/><path id="pA" d="M34 ${ya}H702L${702+ya-yb} ${yb}H870" fill="none" stroke="none"/>`;
+svg+=`<path class="trk" pathLength="1" d="M160 ${yb}H870" stroke="${CODE}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+svg+=`<path class="trk" pathLength="1" d="M34 ${ya}H702L${702+ya-yb} ${yb}H870" stroke="${WORK}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+svg+=`<path class="trk" pathLength="1" d="M${702+ya-yb} ${yb}H870" stroke="${CODE}" stroke-width="3.5" fill="none"/>`;
+svg+=st.map((p,i)=>{
+ const up=p.y===yb,ty=up?p.y-42:p.y+38,an=p.a||'middle',tx=p.lx??p.x;
+ const ring=p.end?`<circle cx="${p.x}" cy="${p.y}" r="15" fill="var(--bg)" stroke="${ink}" stroke-width="4"/><circle cx="${p.x}" cy="${p.y}" r="6" fill="${ink}"/>`:`<circle cx="${p.x}" cy="${p.y}" r="9" fill="var(--bg)" stroke="${ink}" stroke-width="3.5"/>`;
+ const lbl=`<text x="${tx}" y="${ty}" text-anchor="${an}" font-size="${p.end?17:15}" font-weight="700" fill="var(--ink)">${esc(p.t)}</text><text x="${tx}" y="${ty+19}" text-anchor="${an}" font-size="14" fill="${p.end?'var(--acc)':'var(--mute)'}">${esc(p.s)}</text>`;
+ const hit=p.go?` class="stn" tabindex="0" role="link" aria-label="${esc(p.t)}" data-go="${p.go}"`:'';
+ return `<g${hit}><g class="pop" style="--i:${i}">${p.go?`<circle cx="${p.x}" cy="${p.y}" r="24" fill="transparent"/>`:''}${ring}${lbl}</g></g>`;
+}).join('');
+svg+=`<g id="train" opacity="0"><rect x="-21" y="-11" width="42" height="22" rx="8" fill="#ececec"/><rect x="-14" y="-6" width="9" height="7" rx="2" fill="#141414"/><rect x="-2" y="-6" width="9" height="7" rx="2" fill="#141414"/><path d="M11 -6h4a3 3 0 0 1 3 3v4h-7z" fill="#e2533b"/></g>`;
+const s=document.getElementById('s');s.innerHTML=svg;
+
+const train=document.getElementById('train'),pA=document.getElementById('pA'),pB=document.getElementById('pB');
+let tr={path:pA,len:0},trRaf=0;
+const place=(path,l)=>{const L=path.getTotalLength();l=Math.max(0,Math.min(L,l));const a=path.getPointAtLength(l),b=path.getPointAtLength(Math.min(L,l+2)),c=path.getPointAtLength(Math.max(0,l-2));const ang=Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI;train.setAttribute('transform',`translate(${a.x.toFixed(1)} ${(a.y-17).toFixed(1)}) rotate(${ang.toFixed(1)} 0 17)`);train.setAttribute('opacity','1')};
+const ride=(path,to,ms)=>{
+ cancelAnimationFrame(trRaf);
+ const from=tr.path===path?tr.len:0;
+ if(reduce||ms===0){tr={path,len:to};place(path,to);return}
+ const t0=performance.now(),dur=ms||Math.max(500,Math.abs(to-from)*2.2);
+ const step=now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;tr={path,len:from+(to-from)*e};place(path,tr.len);if(k<1)trRaf=requestAnimationFrame(step)};
+ trRaf=requestAnimationFrame(step);
+};
+const lenAt=p=>p.y===ya?p.x-34:p.end?pB.getTotalLength():p.x-160;
+const go=id=>{const el=document.getElementById(id);if(!el)return;el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)};
+const stationGo=g=>{const p=st.find(x=>x.go===g.dataset.go);if(p)ride(p.y===ya?pA:pB,lenAt(p));setTimeout(()=>go(g.dataset.go),reduce?0:500)};
+s.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)stationGo(g)});
+s.addEventListener('keydown',e=>{const g=e.target.closest('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stationGo(g)}});
+
+/* greeting */
+const hr=new Date().getHours(),gt=hr<5?'Buonanotte':hr<13?'Buongiorno':hr<18?'Buon pomeriggio':'Buonasera';
+document.querySelectorAll('.greet-t').forEach(e=>e.textContent=gt);
+
+/* typewriter */
+const tw=document.getElementById('tw'),words=['Web & AI Developer','Front-end developer','Ex bartender a Sydney','Gestore del Bar Anfiteatro','Studente Boolean'];
+if(!reduce){let wi=0,ci=words[0].length,del=true;
+ const tick=()=>{if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}else{ci++;if(ci>=words[wi].length){del=true;tw.textContent=words[wi];return setTimeout(tick,2200)}}tw.textContent=words[wi].slice(0,Math.max(0,ci));setTimeout(tick,del?35:70)};
+ setTimeout(tick,3500)}
+
+/* counters */
+const count=()=>{document.querySelectorAll('.num').forEach(n=>{const to=+n.dataset.n;if(reduce){n.textContent=to;return}const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1200);n.textContent=Math.round(to*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};n.textContent='0';requestAnimationFrame(f)})};
+
+/* reveal */
+if('IntersectionObserver' in window&&!reduce){
+ jobsEl.classList.add('reveal');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});
+ [...jobsEl.children].forEach(c=>io.observe(c));
+ setTimeout(()=>[...jobsEl.children].forEach(c=>c.classList.add('seen')),6000);
+}
+
+/* nav: border on scroll, active link */
+const nav=document.getElementById('nav'),navLinks=[...document.querySelectorAll('.links a')];
+const secs=['home','about','competenze','esperienze','portfolio','contatti'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>10);let cur='home';secs.forEach(sec=>{if(sec&&sec.getBoundingClientRect().top<120)cur=sec.id});navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+
+const onEnter=()=>{count();train.setAttribute('opacity','0');tr={path:pA,len:0};
+ const m=document.getElementById('mapscroll');
+ const io2='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();ride(pA,pA.getTotalLength(),3200)}},{threshold:.4}):null;
+ if(io2)io2.observe(m);else ride(pA,pA.getTotalLength(),3200)};
+
+/* ask my CV */
+const QA=[
+ {q:'Perché dovrei sceglierti?',k:['perch','sceglier','assumer','forza','pregi'],a:'Perché unisco due mondi: so scrivere codice e so lavorare con le persone. Dietro al bancone ho imparato a restare lucido quando c\'è pressione e a pensare a chi usa quello che faccio.'},
+ {q:'Cosa sai fare con l\'IA?',k:['ia','ai','intelligenza','llm','gpt','claude','openai','chatbot','prompt'],a:'Integro i modelli linguistici nelle web app tramite API, come OpenAI e Claude: chatbot, assistenti e automazioni. È la parte su cui mi sto specializzando con Boolean.'},
+ {q:'Che tecnologie usi?',k:['react','javascript','js','html','css','node','php','laravel','sql','tecnolog','linguagg','front','back','stack'],a:'Front-end: HTML, CSS, JavaScript, React e Bootstrap. Back-end: Node.js, Express, PHP, Laravel e MySQL. Poi Git, GitHub e Figma.'},
+ {q:'Parli inglese?',k:['ingles','english','lingu'],a:'Sì, a livello avanzato. Ho lavorato sei mesi a Sydney, all\'Hard Rock Cafe, parlando inglese ogni giorno.'},
+ {q:'Come ti contatto?',k:['contatt','email','mail','telefon','numero','chiamar','linkedin'],a:'Scrivimi a francescodicarlo547@gmail.com o trovami su LinkedIn.'}
+];
+const chat=document.getElementById('chat'),qs=document.getElementById('qs');
+qs.innerHTML=QA.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.q)}</button>`).join('');
+let busy=false;
+const bubble=(cls,txt)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;chat.appendChild(d);return d};
+const answer=(q,a)=>{
+ if(busy)return;busy=true;bubble('q',q);
+ const d=bubble('a','');d.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+ setTimeout(()=>{d.textContent='';if(reduce){d.textContent=a;busy=false;return}let i=0;const t=()=>{i+=2;d.textContent=a.slice(0,i);if(i<a.length)setTimeout(t,14);else busy=false};t()},reduce?0:700);
+ while(chat.children.length>6)chat.removeChild(chat.firstChild);
+};
+qs.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const x=QA[+b.dataset.i];answer(x.q,x.a)}});
+document.getElementById('askform').addEventListener('submit',e=>{
+ e.preventDefault();const inp=document.getElementById('askin'),q=inp.value.trim();if(!q||busy)return;
+ const low=q.toLowerCase();const hit=QA.find(x=>x.k.some(k=>new RegExp('\\b'+k).test(low)));
+ answer(q,hit?hit.a:'Bella domanda, ma preferisco risponderti di persona. Scrivimi a francescodicarlo547@gmail.com.');inp.value='';
+});
+
+/* intro: hold to brew, espresso pours from the group head, then dive into the cup */
+const intro=document.getElementById('intro'),btn=document.getElementById('cupBtn'),cup=document.getElementById('cup'),meter=document.getElementById('meter'),hint=document.getElementById('hint');
+const surf=document.getElementById('surf'),tiger=document.getElementById('tiger'),splash=document.getElementById('splash'),drop=document.getElementById('drop');
+const S=[document.getElementById('s1'),document.getElementById('s2')],H=[document.getElementById('h1'),document.getElementById('h2')];
+const steams=['st1','st2','st3'].map(i=>document.getElementById(i)),codes=['c1','c2','c3'].map(i=>document.getElementById(i));
+let p=0,holding=false,last=0,done=false,raf=0,t0=performance.now(),fw=0,pre=0,dropY=-1;
+const paint=(dt=0)=>{
+ const now=performance.now();
+ const sy=306+(1-p)*15;
+ surf.setAttribute('opacity',p>0.015?1:0);
+ surf.setAttribute('transform',`translate(0 ${(sy-306).toFixed(1)})`);
+ tiger.setAttribute('transform',`rotate(${((now-t0)/80%360).toFixed(1)} 160 306)`);
+ pre=holding&&!done?Math.min(1,pre+dt*2.2):0;
+ const pouring=holding&&!done&&p<1&&pre>=1;
+ if(holding&&!done&&pre<1&&dropY<0)dropY=198;
+ if(dropY>=0){dropY+=dt*260;drop.setAttribute('cy',dropY.toFixed(1));drop.setAttribute('opacity',1);if(dropY>sy){dropY=-1;drop.setAttribute('opacity',0)}}
+ fw+=((pouring?3.4:0)-fw)*Math.min(1,dt*7);
+ const wob=Math.sin(now/85)*.6,wob2=Math.cos(now/97)*.5;
+ const d1=`M151.5 196 Q${(152.2+wob).toFixed(1)} 252 ${(154.5+wob).toFixed(1)} ${sy.toFixed(1)}`;
+ const d2=`M168.5 196 Q${(167.8-wob2).toFixed(1)} 252 ${(165.5-wob2).toFixed(1)} ${sy.toFixed(1)}`;
+ S[0].setAttribute('d',d1);S[1].setAttribute('d',d2);H[0].setAttribute('d',d1);H[1].setAttribute('d',d2);
+ S.forEach((e,i)=>e.setAttribute('stroke-width',(fw*(i?0.88:1)).toFixed(2)));
+ H.forEach(e=>e.setAttribute('stroke-opacity',(fw/3.4*.35).toFixed(2)));
+ const sp=(now/260)%1;
+ splash.setAttribute('cy',sy.toFixed(1));splash.setAttribute('rx',(6+sp*16).toFixed(1));splash.setAttribute('ry',(1.2+sp*3).toFixed(1));splash.setAttribute('opacity',(fw/3.4*(1-sp)*.8).toFixed(2));
+ meter.style.width=(p*100).toFixed(0)+'%';
+ const k=done?1:Math.max(0,(p-0.75)/0.25);
+ steams.forEach((e,i)=>{e.setAttribute('opacity',(Math.min(.45,p*.6)).toFixed(2));e.style.transform=`translateY(${(-((now/22+i*30)%30)).toFixed(1)}px)`});
+ codes.forEach((e,i)=>{e.style.opacity=k.toFixed(2);e.style.transform=`translateY(${(-k*14-i*3).toFixed(1)}px)`});
+};
+/* the dive: zoom into the crema while a hole opens from the cup and reveals the site */
+const dive=()=>{
+ const r=cup.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*(306/420);
+ const maxR=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+40;
+ const tS=performance.now(),dur=reduce?1:1100;
+ document.body.classList.remove('locked');document.body.classList.add('go');scrollTo(0,0);
+ const step=now=>{
+  const k=Math.min(1,(now-tS)/dur),e=k*k*(3-2*k);
+  cup.style.transform=`scale(${(1+e*5).toFixed(3)})`;
+  const rad=Math.max(0,(e-.12)/.88)*maxR;
+  const m=`radial-gradient(circle at ${cx}px ${cy}px, transparent ${rad.toFixed(0)}px, #000 ${(rad+2).toFixed(0)}px)`;
+  intro.style.webkitMaskImage=m;intro.style.maskImage=m;
+  if(k<1)requestAnimationFrame(step);else{intro.classList.add('gone');intro.style.webkitMaskImage='';intro.style.maskImage='';cup.style.transform='';onEnter()}
+ };
+ requestAnimationFrame(step);
+};
+const enter=(skip)=>{
+ if(done)return;done=true;holding=false;
+ if(skip===true){p=1;paint();intro.classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('go');onEnter();return}
+ hint.textContent='Il caffè è pronto.';
+ setTimeout(dive,reduce?0:700);
+};
+const loop=now=>{
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!done){if(holding&&pre>=1)p=Math.min(1,p+dt/2.8);if(p>=1)enter()}
+ paint(dt);
+ if(!intro.classList.contains('gone'))raf=requestAnimationFrame(loop);
+};
+const start=()=>{if(done)return;holding=true;hint.textContent='Erogazione in corso…'};
+const stop=()=>{if(!holding)return;holding=false;if(!done&&p<1)hint.textContent=p>0?'Ancora un po\', tieni premuto':'Tieni premuto per fare il caffè'};
+btn.addEventListener('pointerdown',e=>{e.preventDefault();try{btn.setPointerCapture(e.pointerId)}catch(_){}start()});
+btn.addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);btn.addEventListener('pointerleave',stop);
+btn.addEventListener('contextmenu',e=>e.preventDefault());
+btn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}});
+btn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+document.getElementById('skip').addEventListener('click',()=>enter(true));
+document.getElementById('again').addEventListener('click',()=>{
+ done=false;p=0;fw=0;pre=0;holding=false;hint.textContent='Tieni premuto per fare il caffè';
+ document.body.classList.remove('go');document.body.classList.add('locked');intro.classList.remove('gone');
+ scrollTo(0,0);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+});
+if(location.hash==='#cv'){enter(true)}else{last=performance.now();raf=requestAnimationFrame(loop)}
+
+const toast=document.getElementById('toast');
+const say=t=>{toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
+document.getElementById('copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('francescodicarlo547@gmail.com');say('Email copiata')}catch(e){say('francescodicarlo547@gmail.com')}});
+}
+</script>
+</body>
+</html>
